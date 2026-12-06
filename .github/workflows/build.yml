@@ -15,8 +15,26 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      - name: 解压工程
-        run: mkdir -p project && tar xzf noah-project.tar.gz -C project
+      - name: 取签名缓存
+        uses: actions/cache@v4
+        with:
+          path: keystore.jks
+          key: noah-keystore-v1
+
+      - name: 生成签名（仅首次）
+        run: |
+          if [ ! -f keystore.jks ]; then
+            keytool -genkeypair -v -keystore keystore.jks -alias noah \
+              -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass noah123456 -keypass noah123456 \
+              -dname "CN=Noah, O=Noah, C=CN"
+          fi
+
+      - name: 解压工程并带上签名
+        run: |
+          mkdir -p project
+          tar xzf noah-project.tar.gz -C project
+          cp keystore.jks project/keystore.jks
 
       - uses: gradle/actions/setup-gradle@v3
         with:
