@@ -1,0 +1,33 @@
+name: build-apk
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: 解压工程
+        run: mkdir -p project && tar xzf noah-project.tar.gz -C project
+
+      - uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.7'
+
+      - name: 编译
+        working-directory: project
+        run: gradle :app:assembleNoahDebug :app:assembleApolloDebug --no-daemon --stacktrace
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: apk
+          path: project/app/build/outputs/apk/**/*.apk
+          if-no-files-found: error
