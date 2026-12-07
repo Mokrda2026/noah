@@ -1,1 +1,6 @@
-{"versionCode": 42, "versionName": "2.3.2-test", "url": "https://mokrda2026.github.io/noah/", "notes": "这是一次自测：\\n· 验证更新弹窗能不能弹出来\\n· 验证「去下载」能不能跳转\\n\\n看到这个说明功能正常。"}
+{
+  "versionCode": 41,
+  "versionName": "2.3.1-test",
+  "url": "https://mokrda2026.github.io/noah/",
+  "notes": "本次更新：\n· 修复云端语音没有声音的问题\n· 新增「检查更新」\n· 公告加了一页，写了更新内容\n\n覆盖安装即可，数据不会丢。"
+}
