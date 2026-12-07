@@ -1,6 +1,6 @@
 {
-  "versionCode": 41,
-  "versionName": "2.3.1-test",
+  "versionCode": 42,
+  "versionName": "2.3.2-test",
   "url": "https://mokrda2026.github.io/noah/",
-  "notes": "本次更新：\n· 修复云端语音没有声音的问题\n· 新增「检查更新」\n· 公告加了一页，写了更新内容\n\n覆盖安装即可，数据不会丢。"
+  "notes": "本次更新：\n· 云端语音改成边收边播，长句更跟手\n· 修复语音没有声音的问题\n· 新增检查更新\n\n覆盖安装即可，数据不会丢。"
 }
